@@ -7,10 +7,12 @@ let fila=false;const ZAP='https://wa.me/5581988584466',zap=t=>ZAP+'?text='+encod
 
 /* ---- dados: tabela de preços Barnabé Digital, coluna Recife/NE, revisão 12/12/2026 ---- */
 const PLANOS=[
- {n:'Essential Website',s:'A great way to start',i:['One page with scroll effects','Mobile version','WhatsApp with a ready-to-send message','Basic SEO','Monthly: hosting, domain, secure connection, backup and 1 small adjustment']},
- {n:'Complete Website',s:'Recommended',c:'meio',i:['Everything in Essential','One special feature: simulator, catalog, menu or gallery','Monthly: up to 4 catalog updates and monitoring']},
- {n:'Complete Website + Barnabé',s:'Website and customer service together',c:'cheio',i:['Everything in the Complete Website','24-hour AI customer service on WhatsApp','Answers questions, shares hours and prices','Calls in a person when needed','US$ 80 less upfront than hiring them separately']}];
-$('#planos').innerHTML=PLANOS.map(p=>`<article class="plano ${p.c||''}"><p class="selo">${p.s}</p><h3>${p.n}</h3><ul>${p.i.map(x=>`<li>${x}</li>`).join('')}</ul><a class="bt" href="#pedido" data-p="${p.n}">Ask for a quote on WhatsApp</a></article>`).join('');
+ {n:'Essential Website',s:'A great way to start',e:'320',m:'32',i:['One page with scroll effects','Mobile version','WhatsApp with a ready-to-send message','Basic SEO','Monthly: hosting, domain, secure connection, backup and 1 small adjustment']},
+ {n:'Complete Website',s:'Recommended',c:'meio',e:'570',m:'52',i:['Everything in Essential','One special feature: simulator, catalog, menu or gallery','Monthly: up to 4 catalog updates and monitoring']},
+ {n:'Complete Website + Barnabé',s:'Website and customer service together',c:'cheio',e:'740',m:'115',i:['Everything in the Complete Website','24-hour AI customer service on WhatsApp','Answers questions, shares hours and prices','Calls in a person when needed','US$ 80 less upfront than hiring them separately']}];
+const OUTROS=[['Customer service only: Barnabé Essential','US$ 250 + US$ 85/month','AI on WhatsApp'],['Customer service only: Barnabé Complete','US$ 400 + US$ 125/month','WhatsApp and Instagram, books appointments, sends catalog and monthly report'],['Business website, up to 5 pages','US$ 950 + US$ 65/month','Ready in 15 to 20 business days after receiving photos and copy'],['Catalog with WhatsApp ordering','US$ 820 + US$ 65/month','A cart that sends the order ready to go, with no online payment'],['Maintenance and security for an existing website','US$ 65 + US$ 52/month','Updates, backup, firewall and monitoring, with the owner\'s authorization'],['Security assessment','US$ 105','PDF report. The amount becomes a discount if you hire the maintenance plan']];
+$('#planos').innerHTML=PLANOS.map(p=>`<article class="plano ${p.c||''}"><p class="selo">${p.s}</p><h3>${p.n}</h3><p class="apartir">Starting at</p><b>US$ ${p.e}</b><p class="mes">+ US$ ${p.m} per month</p><ul>${p.i.map(x=>`<li>${x}</li>`).join('')}</ul><a class="bt" href="#pedido" data-p="${p.n}">Choose this</a></article>`).join('');
+$('#outros').innerHTML=OUTROS.map(o=>`<p><span><b>${o[0]}</b></span><strong>${o[1]}</strong><span>${o[2]}</span></p>`).join('');
 
 /* ---- fotos: carregador e enquadramento comuns às cenas ---- */
 const foto=(src,ok)=>{const m=new Image();m.onload=ok;m.src=src;return m},tem=m=>m&&m.complete&&m.naturalWidth;
