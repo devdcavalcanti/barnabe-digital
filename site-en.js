@@ -5,7 +5,7 @@ const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sv=(p,a,b)=>{const t=cl((p-a)/(b
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let fila=false;const ZAP='https://wa.me/5581988584466',zap=t=>ZAP+'?text='+encodeURIComponent(t);
 
-/* ---- dados: tabela de preços Barnabé Digital, coluna Recife/NE, revisão 12/12/2026 ---- */
+/* ---- dados: planos e valores ---- */
 const PLANOS=[
  {n:'Essential Website',s:'A great way to start',e:'320',m:'32',i:['One page with scroll effects','Mobile version','WhatsApp with a ready-to-send message','Basic SEO','Monthly: hosting, domain, secure connection, backup and 1 small adjustment']},
  {n:'Complete Website',s:'Recommended',c:'meio',e:'570',m:'52',i:['Everything in Essential','One special feature: simulator, catalog, menu or gallery','Monthly: up to 4 catalog updates and monitoring']},
