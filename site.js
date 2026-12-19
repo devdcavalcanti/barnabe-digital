@@ -90,7 +90,7 @@ bts.forEach((b,i)=>{b.addEventListener('click',()=>ramo(i,true));b.addEventListe
 
 /* ---- laço: só recalcula quando rola ---- */
 function pinta(){const hb=hero.getBoundingClientRect().bottom;if(hb>-50)pintaHero(prog(hero));
- topo.classList.toggle('cheio',hb<=70);flut.classList.toggle('on',ram.getBoundingClientRect().bottom<vh*.4&&$('#pedido').getBoundingClientRect().top>vh*.8);
+ topo.classList.toggle('cheio',hb<=70);flut.classList.toggle('on',ram.getBoundingClientRect().bottom<vh*.4);
  pintaGato(prog(demo));const b=ram.getBoundingClientRect();pr=cl(-b.top/Math.max(1,b.height-vh));if(b.top<vh&&b.bottom>0)montar()}
 function pede(){if(!fila){fila=true;requestAnimationFrame(()=>{fila=false;pinta()})}}
 medir();ramo(0);pinta();new IntersectionObserver((r,o)=>{if(r[0].isIntersecting){buscar(1);buscar(2);o.disconnect()}}).observe(ram);addEventListener('scroll',pede,{passive:true});addEventListener('resize',()=>{medir();pede()});
