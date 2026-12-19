@@ -5,14 +5,13 @@ const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sv=(p,a,b)=>{const t=cl((p-a)/(b
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let fila=false;const ZAP='https://wa.me/5581988584466',zap=t=>ZAP+'?text='+encodeURIComponent(t);
 
-/* ---- dados: tabela de preços Barnabé Digital, coluna Recife/NE, revisão 12/12/2026 ---- */
+/* ---- dados: planos sem valores. O preço é passado pelo WhatsApp, caso a caso ---- */
 const PLANOS=[
- {n:'Site Essencial',s:'Para começar bem',e:'1.500',m:'149',i:['Uma página com efeitos de rolagem','Versão para celular','WhatsApp com mensagem pronta','SEO básico','Por mês: hospedagem, domínio, conexão segura, backup e 1 ajuste pequeno']},
- {n:'Site Completo',s:'Mais indicado',c:'meio',e:'2.700',m:'249',i:['Tudo do Essencial','Um recurso especial: simulador, catálogo, cardápio ou galeria','Por mês: até 4 atualizações de catálogo e monitoramento']},
- {n:'Site Completo + Barnabé',s:'Site e atendimento juntos',c:'cheio',e:'3.500',m:'549',i:['Tudo do Site Completo','Atendimento com IA 24h no WhatsApp','Tira dúvidas, informa horário e preços','Chama uma pessoa quando precisa','R$ 400 a menos na entrada do que contratar separado']}];
-const OUTROS=[['Só o atendimento: Barnabé Essencial','R$ 1.200 + R$ 397/mês','IA no WhatsApp'],['Só o atendimento: Barnabé Completo','R$ 1.900 + R$ 597/mês','WhatsApp e Instagram, agenda horários, envia catálogo e relatório mensal'],['Site institucional, até 5 páginas','R$ 4.500 + R$ 299/mês','Pronto em 15 a 20 dias úteis depois de receber fotos e textos'],['Catálogo com pedido no WhatsApp','R$ 3.900 + R$ 299/mês','Carrinho que envia o pedido pronto, sem pagamento online'],['Manutenção e segurança de um site que já existe','R$ 300 + R$ 249/mês','Atualizações, backup, firewall e monitoramento, com autorização do dono'],['Diagnóstico de segurança','R$ 490','Relatório em PDF. O valor vira desconto se você contratar a manutenção']];
-$('#planos').innerHTML=PLANOS.map(p=>`<article class="plano ${p.c||''}"><p class="selo">${p.s}</p><h3>${p.n}</h3><p class="apartir">A partir de</p><b>R$ ${p.e}</b><p class="mes">+ R$ ${p.m} por mês</p><ul>${p.i.map(x=>`<li>${x}</li>`).join('')}</ul><a class="bt" href="#pedido" data-p="${p.n}">Escolher este</a></article>`).join('');
-$('#outros').innerHTML=OUTROS.map(o=>`<p><span><b>${o[0]}</b></span><strong>${o[1]}</strong><span>${o[2]}</span></p>`).join('');
+ {n:'Site Essencial',s:'Para começar bem',i:['Uma página com efeitos de rolagem','Versão para celular','WhatsApp com mensagem pronta','SEO básico','Hospedagem, domínio, conexão segura e backup']},
+ {n:'Site Completo',s:'Mais indicado',c:'meio',i:['Tudo do Essencial','Um recurso especial: simulador, catálogo, cardápio ou galeria','Atualizações de catálogo e monitoramento']},
+ {n:'Site Completo + Barnabé',s:'Site e atendimento juntos',c:'cheio',i:['Tudo do Site Completo','Atendimento com IA 24h no WhatsApp','Tira dúvidas, informa horário e produtos','Chama uma pessoa quando precisa']}];
+
+$('#planos').innerHTML=PLANOS.map(p=>`<article class="plano ${p.c||''}"><p class="selo">${p.s}</p><h3>${p.n}</h3><ul>${p.i.map(x=>`<li>${x}</li>`).join('')}</ul><a class="bt" href="#pedido" data-p="${p.n}">Pedir valor no WhatsApp</a></article>`).join('');
 
 /* ---- fotos: carregador e enquadramento comuns às cenas ---- */
 const foto=(src,ok)=>{const m=new Image();m.onload=ok;m.src=src;return m},tem=m=>m&&m.complete&&m.naturalWidth;

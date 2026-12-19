@@ -32,7 +32,7 @@ p{margin:0;text-wrap:pretty}a{color:inherit}img{display:block;max-width:100%;hei
 .m small{display:block;text-align:right;font-size:13px;color:#ABB1BA;line-height:1.1}.m.eu{align-self:flex-end;background:#1E4A3C;border-radius:16px 5px 16px 16px}.m.on{opacity:1;transform:none}
 .m.aviso{max-width:none;align-self:stretch;background:#F3F0EB;color:var(--graf);border-radius:15px;padding:9px 13px}.aviso b{display:block;font-weight:700}
 #fone>.nota{display:block;margin-top:8px}
-.dica{position:absolute;left:var(--g);bottom:28px;display:flex;gap:8px;align-items:center;font-weight:500}.dica svg{animation:desce 1.6s infinite}@keyframes desce{50%{transform:translateY(5px)}}
+.dica{position:absolute;left:var(--g);bottom:28px;display:flex;gap:8px;align-items:center;font-weight:500}.dica span{display:flex;flex-direction:column;line-height:1.25}.dica small{font-size:13px;font-weight:400;opacity:.8}.dica svg{animation:desce 1.6s infinite}@keyframes desce{50%{transform:translateY(5px)}}
 /* demonstração */
 .demo{height:260vh}.fixo{position:sticky;top:0;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);align-items:center;gap:clamp(20px,4vw,72px);padding:88px var(--g) 36px;max-width:1520px;margin:auto}
 .dt p{margin-top:20px;max-width:44ch}
